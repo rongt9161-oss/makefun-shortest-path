@@ -5,7 +5,10 @@ INF = 1 << 62
 
 
 def solve() -> None:
-    in_dir = "/input"
+    # The grader mounts the case at /input and answers go to /output; under
+    # the local process driver the same mounts arrive as these variables.
+    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     name = os.listdir(in_dir)[0]
     with open(os.path.join(in_dir, name), "rb") as f:
         data = f.read()
@@ -76,12 +79,12 @@ def solve() -> None:
                         push(heap, (nd, v))
             # Any target never settled stays unreachable.
             for t, lst in targets.items():
-                if ans[lst[0]] == 0 and dist[t] == INF:
+                if dist[t] == INF:
                     for qi in lst:
                         ans[qi] = -1
 
     out_name = name[:-3] + ".out" if name.endswith(".in") else name + ".out"
-    with open(os.path.join("/output", out_name), "w") as f:
+    with open(os.path.join(out_dir, out_name), "w") as f:
         f.write("\n".join(map(str, ans)))
         f.write("\n")
 
