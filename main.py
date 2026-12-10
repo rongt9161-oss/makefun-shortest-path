@@ -60,13 +60,16 @@ def solve() -> None:
         for s, targets in by_source.items():
             dist = [INF] * n
             dist[s] = 0
+            is_tgt = bytearray(n)
+            for t in targets:
+                is_tgt[t] = 1
             heap = [(0, s)]
             remaining = len(targets)
             while heap:
                 d, u = pop(heap)
                 if d != dist[u]:
                     continue
-                if u in targets:
+                if is_tgt[u]:
                     for qi in targets[u]:
                         ans[qi] = d
                     remaining -= 1
